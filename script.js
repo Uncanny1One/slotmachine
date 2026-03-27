@@ -1,3 +1,5 @@
+//komentarze są moje jbc
+
 document.addEventListener("DOMContentLoaded", function () {
   let score = 0;
   let clickPower = 1;
@@ -19,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const upg1 = document.querySelector("#upg1");
   const resetBtn = document.querySelector("#resetBtn");
 
-// działanie klikania na punkty i upgrade base to 1 punkt za kliknięcie, upgrade x2, koszt 25 punktów
+// działanie klikania na punkty i upgrade base to 1 punkt za kliknięcie upgrade x2 koszt 25 punktów
   function updateUI() {
     countEl.textContent = score;
     perClickEl.textContent = "+" + clickPower;
@@ -33,6 +35,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     upg1.textContent = "Upgrade (" + upgrade1Cost + " pkt)";
+    
+    if (score >= 100) {
+    console.log("osiągnięto 100pkt"); // log w konsoli bo alert sie pieprzy jak jest za duzo punktow
+    }
+
+    // easter egg
+  if (score >= 1000 && !redirected) {
+    redirected = true;
+    window.location.href = "walter.html";
+    }
   }
 
   function getMessage() {
@@ -78,10 +90,34 @@ document.addEventListener("DOMContentLoaded", function () {
       updateUI();
     }
   });
+    // system achievementów
+    function checkAchievements() {
+      if (score = 100) {
+        console.log("osiągnięto 100pkt"); // log w konsoli bo alert sie pieprzy
+        alert("Osiągnięto 100 punktów!");
+    if (score = 1) {
+        console.log("osiągnięto 1pkt");
+      }
+    }
+    if (score = 1000) {
+      console.log("osiągnięto 1000pkt");
+      alert("Osiągnięto 1000 punktów!");
+    }
+    }
 
   // reset 
   resetBtn.addEventListener("click", function (e) {
     e.preventDefault();
+
+    console.log("Gra zresetowana:", new Date().toLocaleTimeString() + " z ilością punktów: " + score); 
+    // koniec gry 1mln pkt
+    if (score >= 1000000) {
+      console.log("Wygrałeś!", new Date().toLocaleTimeString());
+      alert("Gratulacje! Wygrałeś grę z wynikiem " + score + " punktów!");
+     
+      window.location.href = "koniec.html";
+
+    }
 
     score = 0;
     clickPower = 1;
@@ -90,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateUI();
   });
 
-  // klawisze spacja i enter 
+  // klawisze spacja i enter działają jak kliknięcie
   document.addEventListener("keydown", function (e) {
     if (e.key === " " || e.key === "Enter") {
       mainBtn.click();
@@ -98,11 +134,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  // auto punkty
+  // auto wbijanie punktów
   setInterval(function () {
     score = score + 1;
     updateUI();
-  }, 3000);
+  }, 3000); // co 3s dodaje punkty w zależnoścu od upgrade'ów - base to 1 pkt co 3s
 
   function showMessage(text) {
     messageEl.textContent = text;
@@ -115,11 +151,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // czas startu w konsoli sie printuje
   const now = new Date();
   console.log("Gra uruchomiona:", now.toLocaleTimeString());
+  console.log("Gra stworzona przez Jakuba Wilka");
 });
 
-if (score >= 100) {
-  alert("Gratulacje! Osiągnąłeś 100 punktów!");
-}
-if (score >= 1000) {
-  window.location.href = "walter.html";
-}
