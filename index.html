@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Klikacz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="stars"></div>
+<div id="app">
+  <h1>Adrian clicker</h1>
+  <div id="date-display"></div>
+  <div id="data">
+    <div class="stat">
+      <span class="stat-label">Kliknięcia</span>
+      <span class="stat-value" id="count">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Za klik</span>
+      <span class="stat-value" id="perClick">+1</span>
+    </div>
+  </div>
+  <button id="mainBtn">
+    <img src="Messenger_creation_628E4EFE-1603-472F-BA59-23B33548DBFB.webp" alt="adrian">
+  </button>
+  </div>
+  <div id="message">Klikaj żeby zdobyć punkty!</div>
+  <div id="upgrades">
+    <button class="upgrade-btn" id="upg1" data-cost="10" data-type="click">
+      <span>Mocniejszy klik (x2)</span>
+      <span class="cost">25 pkt</span>
+    </button>
+    <button class="upgrade-btn2" id="upg2" data-cost="100" data-type="click">
+      <span>Mocniejszy klik (x4)</span>
+      <span class="cost">100 pkt</span>
+    </button>
+  </div>
+  <button id="resetBtn">↺ Reset</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
