@@ -116,3 +116,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const now = new Date();
   console.log("Gra uruchomiona:", now.toLocaleTimeString());
 });
+
+if (score >= 100) {
+  alert("Gratulacje! Osiągnąłeś 100 punktów!");
+}
+if (score >= 1000) {
+  window.location.href = "walter.html";
+}

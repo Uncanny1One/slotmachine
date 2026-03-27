@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walter White</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            margin-bottom: 20px; 
+            user-select: none;
+        }
+        button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        img {
+            width: 300px;
+            height: auto;
+        }
+        button:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="walterTitle">Walter White</h1>
+    <button onclick="window.location.href='index.html'">
+        <img src="waltur.webp" alt="Walter White">
+    </button>
+
+    <audio id="walterMusic">
+        <source src="muzyka.mp3" type="audio/mpeg">
+        Twoja przeglądarka nie obsługuje audio.
+    </audio>
+
+    <script>
+        const title = document.getElementById('walterTitle');
+        const music = document.getElementById('walterMusic');
+
+        title.addEventListener('click', () => {
+        
+            music.play().catch(error => {
+                console.log("Nie można odtworzyć muzyki:", error);
+            });
+        });
+    </script>
+
+</body>
+</html>
